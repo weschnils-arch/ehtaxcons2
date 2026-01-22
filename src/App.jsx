@@ -732,7 +732,7 @@ const Hero = () => {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/images/hero-bg.webp" 
+          src="/images/herobg_new.webp" 
           alt="" 
           className="w-full h-full object-cover"
         />
@@ -1003,7 +1003,7 @@ const FeatureCard = ({ icon: Icon, title, description, points, note, learnMore }
 
 const Services = () => {
   const { t } = useLanguage();
-  
+
   return (
     <section id="leistungen" className="py-12 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1133,7 +1133,7 @@ const AboutMe = () => {
                     <qual.icon size={16} className="md:hidden" />
                     <qual.icon size={20} className="hidden md:block" />
                   </div>
-                  <div>
+      <div>
                     <h4 className="font-bold text-[#1A2433] mb-0.5 md:mb-1 text-sm md:text-base">{qual.title}</h4>
                     <p className="text-xs md:text-sm text-[#333333]/70">{qual.description}</p>
                   </div>
@@ -1372,11 +1372,11 @@ const Contact = () => {
                 <span className="relative z-10 tracking-wide">{t.contact.form.submit}</span>
                 <ArrowRight size={18} className="relative z-10 group-hover:translate-x-1 transition-transform" />
                 <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-white/10 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </button>
+        </button>
               
               <p className="text-[10px] md:text-xs text-[#333333]/50 text-center">
                 {t.contact.form.privacy} <a href="#" className="underline">{t.contact.form.privacyLink}</a> {t.contact.form.privacyEnd}
-              </p>
+        </p>
             </form>
           </div>
         </div>
