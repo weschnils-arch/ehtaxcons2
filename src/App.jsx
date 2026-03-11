@@ -1,10 +1,10 @@
 import React from 'react';
-import { 
-  CheckCircle2, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  ArrowRight, 
+import {
+  CheckCircle2,
+  Mail,
+  Phone,
+  MapPin,
+  ArrowRight,
   ChevronRight,
   Calculator,
   FileText,
@@ -491,7 +491,7 @@ const useLanguage = () => {
 const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = React.useState('de');
   const t = translations[language];
-  
+
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
       {children}
@@ -520,18 +520,17 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 ${
-      scrolled 
-        ? 'bg-white shadow-lg border-b border-gray-100' 
-        : 'bg-transparent'
-    }`}>
+    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled
+      ? 'bg-white shadow-lg border-b border-gray-100'
+      : 'bg-transparent'
+      }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex justify-between items-center">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center gap-2 sm:gap-3">
-            <img 
-              src="/images/eh-logo.webp" 
-              alt="EH Tax Consulting Logo" 
+            <img
+              src="/images/eh-logo.webp"
+              alt="EH Tax Consulting Logo"
               className="h-9 sm:h-10 w-auto transition-all duration-300"
             />
             <div className={`transition-colors duration-300 ${scrolled ? 'text-[#1A2433]' : 'text-white'}`}>
@@ -539,58 +538,52 @@ const Navbar = () => {
               <div className={`text-[10px] sm:text-xs ${scrolled ? 'text-gray-500' : 'text-white/70'}`}>Steuerberatungs GmbH</div>
             </div>
           </div>
-          
+
           {/* Desktop Navigation - Glassmorphism pill */}
           <div className="hidden md:flex items-center">
-            <div className={`flex items-center gap-1 px-2 py-2 rounded-full transition-all duration-500 ${
-              scrolled 
-                ? 'bg-gray-100' 
-                : 'bg-white/10 backdrop-blur-xl border border-white/20'
-            }`}>
-              <a href="#home" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                scrolled 
-                  ? 'text-[#1A2433] hover:bg-white hover:shadow-sm' 
-                  : 'text-white/90 hover:bg-white/10 hover:text-white'
-              }`}>{t.nav.home}</a>
-              <a href="#uber-mich" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                scrolled 
-                  ? 'text-[#1A2433] hover:bg-white hover:shadow-sm' 
-                  : 'text-white/90 hover:bg-white/10 hover:text-white'
-              }`}>{t.nav.about}</a>
-              <a href="#leistungen" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                scrolled 
-                  ? 'text-[#1A2433] hover:bg-white hover:shadow-sm' 
-                  : 'text-white/90 hover:bg-white/10 hover:text-white'
-              }`}>{t.nav.services}</a>
-              <a href="#kontakt" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                scrolled 
-                  ? 'text-[#1A2433] hover:bg-white hover:shadow-sm' 
-                  : 'text-white/90 hover:bg-white/10 hover:text-white'
-              }`}>{t.nav.contact}</a>
-              
+            <div className={`flex items-center gap-1 px-2 py-2 rounded-full transition-all duration-500 ${scrolled
+              ? 'bg-gray-100'
+              : 'bg-white/10 backdrop-blur-xl border border-white/20'
+              }`}>
+              <a href="#home" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${scrolled
+                ? 'text-[#1A2433] hover:bg-white hover:shadow-sm'
+                : 'text-white/90 hover:bg-white/10 hover:text-white'
+                }`}>{t.nav.home}</a>
+              <a href="#uber-mich" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${scrolled
+                ? 'text-[#1A2433] hover:bg-white hover:shadow-sm'
+                : 'text-white/90 hover:bg-white/10 hover:text-white'
+                }`}>{t.nav.about}</a>
+              <a href="#leistungen" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${scrolled
+                ? 'text-[#1A2433] hover:bg-white hover:shadow-sm'
+                : 'text-white/90 hover:bg-white/10 hover:text-white'
+                }`}>{t.nav.services}</a>
+              <a href="#kontakt" className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${scrolled
+                ? 'text-[#1A2433] hover:bg-white hover:shadow-sm'
+                : 'text-white/90 hover:bg-white/10 hover:text-white'
+                }`}>{t.nav.contact}</a>
+
               {/* Language selector dropdown */}
               <div className="relative ml-2">
-                <button 
+                <button
                   onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                  className={`flex items-center gap-1 px-4 py-2 rounded-full border transition-all duration-300 ${
-                    scrolled 
-                      ? 'border-gray-200 text-[#1A2433] hover:bg-gray-50' 
-                      : 'border-white/20 text-white hover:bg-white/10'
-                  }`}
+                  className={`flex items-center gap-1 px-4 py-2 rounded-full border transition-all duration-300 ${scrolled
+                    ? 'border-gray-200 text-[#1A2433] hover:bg-gray-50'
+                    : 'border-white/20 text-white hover:bg-white/10'
+                    }`}
                 >
                   <span className="text-sm font-medium">{language.toUpperCase()}</span>
                   <ChevronDown size={14} className={`transition-transform ${langDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
-                
+
                 {langDropdownOpen && (
                   <div className="absolute top-full right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden min-w-[120px]">
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange('de')}
                       className={`w-full px-4 py-3 text-left text-sm font-medium hover:bg-gray-50 transition-colors flex items-center gap-2 ${language === 'de' ? 'bg-[#19215f]/5 text-[#19215f]' : 'text-gray-700'}`}
                     >
                       <span className="text-lg">🇩🇪</span> Deutsch
                     </button>
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange('ru')}
                       className={`w-full px-4 py-3 text-left text-sm font-medium hover:bg-gray-50 transition-colors flex items-center gap-2 ${language === 'ru' ? 'bg-[#19215f]/5 text-[#19215f]' : 'text-gray-700'}`}
                     >
@@ -600,15 +593,14 @@ const Navbar = () => {
                 )}
               </div>
             </div>
-            
+
             {/* CTA Button */}
-            <a 
-              href="#kontakt" 
-              className={`ml-6 relative group px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-500 overflow-hidden ${
-                scrolled 
-                  ? 'bg-[#19215f] text-white hover:bg-[#2C3E50] shadow-lg hover:shadow-xl' 
-                  : 'bg-white/10 backdrop-blur-xl border border-white/30 text-white hover:bg-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.2)]'
-              }`}
+            <a
+              href="#kontakt"
+              className={`ml-6 relative group px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-500 overflow-hidden ${scrolled
+                ? 'bg-[#19215f] text-white hover:bg-[#2C3E50] shadow-lg hover:shadow-xl'
+                : 'bg-white/10 backdrop-blur-xl border border-white/30 text-white hover:bg-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.2)]'
+                }`}
             >
               <span className="relative z-10">{t.nav.contactCta}</span>
             </a>
@@ -616,11 +608,10 @@ const Navbar = () => {
 
           {/* Mobile menu button */}
           <div className="md:hidden">
-            <button 
-              onClick={() => setIsOpen(!isOpen)} 
-              className={`p-2 rounded-full transition-colors ${
-                scrolled ? 'text-[#19215f]' : 'text-white'
-              }`}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className={`p-2 rounded-full transition-colors ${scrolled ? 'text-[#19215f]' : 'text-white'
+                }`}
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -632,20 +623,20 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden fixed inset-0 top-0 z-50">
           {/* Blurred background overlay */}
-          <div 
+          <div
             className="absolute inset-0 bg-black/40 backdrop-blur-md"
             onClick={() => setIsOpen(false)}
           ></div>
-          
+
           {/* Menu container with glassmorphism */}
           <div className="relative mx-4 mt-20 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
             {/* Header area with logo */}
             <div className="bg-[#1A2433] px-5 py-4">
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-3">
-                  <img 
-                    src="/images/eh-logo.webp" 
-                    alt="EH Tax Consulting Logo" 
+                  <img
+                    src="/images/eh-logo.webp"
+                    alt="EH Tax Consulting Logo"
                     className="h-9 w-auto"
                   />
                   <div className="text-white">
@@ -653,7 +644,7 @@ const Navbar = () => {
                     <div className="text-xs text-white/70">Steuerberatungs GmbH</div>
                   </div>
                 </div>
-                <button 
+                <button
                   onClick={() => setIsOpen(false)}
                   className="p-2 text-white hover:bg-white/10 rounded-full transition-colors"
                 >
@@ -661,33 +652,33 @@ const Navbar = () => {
                 </button>
               </div>
             </div>
-            
+
             {/* Menu items */}
             <div className="px-5 py-4 space-y-1">
               <a href="#home" onClick={() => setIsOpen(false)} className="block px-4 py-3 text-base font-medium text-[#1A2433] border-b border-gray-100 hover:bg-gray-50 rounded-lg">{t.nav.home}</a>
               <a href="#uber-mich" onClick={() => setIsOpen(false)} className="block px-4 py-3 text-base font-medium text-[#1A2433] border-b border-gray-100 hover:bg-gray-50 rounded-lg">{t.nav.about}</a>
               <a href="#leistungen" onClick={() => setIsOpen(false)} className="block px-4 py-3 text-base font-medium text-[#1A2433] border-b border-gray-100 hover:bg-gray-50 rounded-lg">{t.nav.services}</a>
               <a href="#kontakt" onClick={() => setIsOpen(false)} className="block px-4 py-3 text-base font-medium text-[#1A2433] border-b border-gray-100 hover:bg-gray-50 rounded-lg">{t.nav.contact}</a>
-              
+
               <div className="flex items-center justify-center space-x-4 py-3">
-                <button 
+                <button
                   onClick={() => handleLanguageChange('de')}
                   className={`font-semibold text-sm ${language === 'de' ? 'text-[#19215f] underline' : 'text-gray-400'}`}
                 >
                   🇩🇪 DE
                 </button>
                 <span className="text-gray-300">/</span>
-                <button 
+                <button
                   onClick={() => handleLanguageChange('ru')}
                   className={`font-semibold text-sm ${language === 'ru' ? 'text-[#19215f] underline' : 'text-gray-400'}`}
                 >
                   🇷🇺 RU
                 </button>
               </div>
-              
+
               <div className="pt-2 pb-1">
-                <a 
-                  href="#kontakt" 
+                <a
+                  href="#kontakt"
                   onClick={() => setIsOpen(false)}
                   className="block text-center py-3.5 rounded-full font-semibold text-white
                     bg-gradient-to-r from-[#19215f] via-[#2C3E50] to-[#19215f] bg-[length:200%_100%]
@@ -708,7 +699,7 @@ const Navbar = () => {
 
 const Hero = () => {
   const { t } = useLanguage();
-  
+
   const features = [
     {
       icon: User,
@@ -726,14 +717,14 @@ const Hero = () => {
       description: t.features.digital.description
     }
   ];
-  
+
   return (
     <section id="home" className="relative min-h-screen flex flex-col overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="/images/herobg_new.webp" 
-          alt="" 
+        <img
+          src="/images/hero_new_v2.png"
+          alt=""
           className="w-full h-full object-cover"
         />
         {/* Dark overlay for better text readability */}
@@ -741,25 +732,25 @@ const Hero = () => {
         {/* Warm copper/rose gold tint */}
         <div className="absolute inset-0 bg-gradient-to-tr from-[#19215f]/10 via-transparent to-rose-900/5"></div>
       </div>
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-40 text-center flex-grow flex flex-col justify-center">
-        <motion.div 
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-24 pb-20 md:pb-32 text-center flex-grow flex flex-col justify-center">
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="w-full"
         >
-          <h1 className="font-bold leading-[1.1] mb-6 md:mb-8 text-white drop-shadow-2xl italic text-center">
+          <h1 className="font-bold leading-[1.1] mb-2 md:mb-3 text-white drop-shadow-2xl italic text-center">
             <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">{t.hero.titleLine1}</span>
             <span className="block text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[2.8rem] mt-1 md:mt-2">{t.hero.titleLine2}</span>
           </h1>
-          
+
           <p className="text-base sm:text-lg md:text-2xl text-white/90 leading-relaxed mb-8 md:mb-12 italic drop-shadow-lg px-4 sm:px-0 text-center">
             {t.hero.subtitle}
           </p>
-          
-          <a 
-            href="#kontakt" 
+
+          <a
+            href="#kontakt"
             className="group relative inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 md:px-10 py-4 md:py-5 rounded-full font-semibold text-base md:text-lg transition-all duration-500 overflow-hidden
               bg-white/10 backdrop-blur-xl
               border border-white/25 
@@ -770,30 +761,31 @@ const Hero = () => {
             <Phone size={18} className="relative z-10" />
             <span className="relative z-10 tracking-wide">{t.hero.cta}</span>
           </a>
-          
+
           {/* Feature boxes - moved from FeatureHighlights */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-12 md:mt-16">
             {features.map((feature, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5 }}
                 transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-                className="bg-white/10 backdrop-blur-sm p-5 md:p-6 rounded-xl border border-white/10 text-left"
+                className="group bg-white/10 hover:bg-white/15 backdrop-blur-sm p-5 md:p-6 rounded-xl border border-white/10 hover:border-white/30 hover:shadow-xl hover:shadow-black/20 text-left transition-all duration-300 cursor-default"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 md:w-11 md:h-11 bg-white/15 backdrop-blur-sm rounded-xl flex items-center justify-center text-white shadow-lg shadow-black/10 border border-white/20 flex-shrink-0">
-                    <feature.icon size={20} />
+                  <div className="w-10 h-10 md:w-11 md:h-11 bg-white/15 group-hover:bg-white/25 backdrop-blur-sm rounded-xl flex items-center justify-center text-white shadow-lg shadow-black/10 border border-white/20 group-hover:border-white/40 flex-shrink-0 transition-all duration-300 group-hover:scale-110">
+                    <feature.icon size={20} className="transition-transform duration-300" />
                   </div>
-                  <h3 className="text-base md:text-lg font-bold text-white">{feature.title}</h3>
+                  <h3 className="text-base md:text-lg font-bold text-white transition-colors duration-300">{feature.title}</h3>
                 </div>
-                <p className="text-sm text-white/70">{feature.description}</p>
+                <p className="text-sm text-white/70 group-hover:text-white/90 transition-colors duration-300">{feature.description}</p>
               </motion.div>
             ))}
           </div>
         </motion.div>
       </div>
-      
+
       {/* Trust badges - positioned at bottom of hero */}
       <div className="relative z-10 py-6 md:py-10 px-4">
         <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3 sm:gap-6 md:gap-10">
@@ -819,7 +811,7 @@ const Hero = () => {
 
 const Challenges = () => {
   const { t } = useLanguage();
-  
+
   const challenges = [
     {
       icon: AlertTriangle,
@@ -864,10 +856,10 @@ const Challenges = () => {
             {t.challenges.subtitle}
           </p>
         </div>
-        
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {challenges.map((challenge, i) => (
-            <motion.div 
+            <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -891,7 +883,7 @@ const Challenges = () => {
 
 const DieLoesung = () => {
   const { t } = useLanguage();
-  
+
   const solutions = [
     {
       icon: User,
@@ -936,10 +928,10 @@ const DieLoesung = () => {
             {t.solution.title}
           </h2>
         </div>
-        
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {solutions.map((solution, i) => (
-            <motion.div 
+            <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -984,7 +976,7 @@ const FeatureCard = ({ icon: Icon, title, description, points, note, learnMore }
       )}
       {/* Spacer to push button to bottom */}
       <div className="flex-grow"></div>
-      <a 
+      <a
         href="#kontakt"
         className="relative inline-flex items-center justify-center gap-2 px-4 md:px-6 py-2.5 md:py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 overflow-hidden
         bg-gradient-to-r from-[#19215f]/5 to-[#19215f]/10 backdrop-blur-sm
@@ -1018,23 +1010,23 @@ const Services = () => {
             {t.services.subtitle}
           </p>
         </div>
-        
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 items-stretch">
-          <FeatureCard 
+          <FeatureCard
             icon={Calculator}
             title={t.services.tax.title}
             description={t.services.tax.description}
             points={t.services.tax.points}
             learnMore={t.services.learnMore}
           />
-          <FeatureCard 
+          <FeatureCard
             icon={FileText}
             title={t.services.accounting.title}
             description={t.services.accounting.description}
             points={t.services.accounting.points}
             learnMore={t.services.learnMore}
           />
-          <FeatureCard 
+          <FeatureCard
             icon={Users}
             title={t.services.payroll.title}
             description={t.services.payroll.description}
@@ -1050,7 +1042,7 @@ const Services = () => {
 
 const AboutMe = () => {
   const { t } = useLanguage();
-  
+
   const qualifications = [
     {
       icon: Award,
@@ -1079,7 +1071,7 @@ const AboutMe = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
           {/* Profile Image */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -1087,9 +1079,9 @@ const AboutMe = () => {
             className="relative order-2 lg:order-1"
           >
             <div className="relative rounded-xl md:rounded-2xl overflow-hidden shadow-xl md:shadow-2xl border-4 md:border-8 border-white">
-              <img 
-                src="/images/articleimg.webp" 
-                alt="Elena - Ihre Steuerberaterin" 
+              <img
+                src="/images/articleimg.webp"
+                alt="Elena - Ihre Steuerberaterin"
                 className="w-full h-auto object-cover"
               />
             </div>
@@ -1105,9 +1097,9 @@ const AboutMe = () => {
               </div>
             </div>
           </motion.div>
-          
+
           {/* Content */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -1117,15 +1109,15 @@ const AboutMe = () => {
             <div className="inline-block bg-[#19215f]/10 backdrop-blur-sm text-[#19215f] px-4 md:px-5 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold mb-4 md:mb-6 border border-[#19215f]/20 shadow-sm">
               {t.about.badge}
             </div>
-            
+
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 text-[#19215f]">
               {t.about.title}
             </h2>
-            
+
             <p className="text-sm md:text-lg text-[#333333]/80 leading-relaxed mb-6 md:mb-10">
               {t.about.description}
             </p>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
               {qualifications.map((qual, i) => (
                 <div key={i} className="flex gap-3 md:gap-4">
@@ -1133,7 +1125,7 @@ const AboutMe = () => {
                     <qual.icon size={16} className="md:hidden" />
                     <qual.icon size={20} className="hidden md:block" />
                   </div>
-      <div>
+                  <div>
                     <h4 className="font-bold text-[#1A2433] mb-0.5 md:mb-1 text-sm md:text-base">{qual.title}</h4>
                     <p className="text-xs md:text-sm text-[#333333]/70">{qual.description}</p>
                   </div>
@@ -1149,7 +1141,7 @@ const AboutMe = () => {
 
 const Qualification = () => {
   const { t } = useLanguage();
-  
+
   const items = [
     {
       icon: UserCheck,
@@ -1191,7 +1183,7 @@ const Qualification = () => {
           <circle cx="70%" cy="50%" r="4" fill="rgba(255,255,255,0.2)" />
         </svg>
       </div>
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-8 md:mb-16">
           <span className="inline-block bg-white/10 backdrop-blur-sm text-white px-4 md:px-5 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold mb-4 md:mb-6 border border-white/20">
@@ -1204,7 +1196,7 @@ const Qualification = () => {
             {t.qualification.subtitle}
           </p>
         </div>
-        
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12 md:mb-16">
           {items.map((item, i) => (
             <motion.div
@@ -1223,7 +1215,7 @@ const Qualification = () => {
             </motion.div>
           ))}
         </div>
-        
+
         {/* KWT Badge */}
         <div className="text-center">
           <p className="text-white/50 text-sm mb-4">{t.qualification.memberOf}</p>
@@ -1244,14 +1236,14 @@ const Qualification = () => {
 
 const CTA = () => {
   const { t } = useLanguage();
-  
+
   return (
     <section className="py-12 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#1A2433] rounded-2xl md:rounded-[40px] p-6 sm:p-8 md:p-16 text-center relative overflow-hidden shadow-xl md:shadow-2xl">
           <div className="absolute top-0 right-0 w-32 md:w-64 h-32 md:h-64 bg-[#185615]/20 rounded-full blur-[50px] md:blur-[100px]"></div>
           <div className="absolute bottom-0 left-0 w-32 md:w-64 h-32 md:h-64 bg-[#19215f]/30 rounded-full blur-[50px] md:blur-[100px]"></div>
-          
+
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6 text-white">
               {t.cta.title}
@@ -1259,8 +1251,8 @@ const CTA = () => {
             <p className="text-sm md:text-lg text-gray-400 mb-6 md:mb-10">
               {t.cta.description}
             </p>
-            <a 
-              href="#kontakt" 
+            <a
+              href="#kontakt"
               className="group relative inline-flex items-center gap-2 md:gap-3 px-6 sm:px-8 md:px-10 py-3 md:py-5 rounded-full font-semibold text-sm md:text-lg transition-all duration-500 overflow-hidden
                 bg-gradient-to-br from-white/95 via-white/90 to-gray-100/95 backdrop-blur-xl
                 border border-white/50 
@@ -1281,7 +1273,7 @@ const CTA = () => {
 
 const Contact = () => {
   const { t } = useLanguage();
-  
+
   return (
     <section id="kontakt" className="py-12 md:py-24 bg-[#FAFAFA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1300,7 +1292,7 @@ const Contact = () => {
                   </p>
                 </div>
               </a>
-              
+
               <a href="tel:+4369910485332" className="flex items-center gap-4 md:gap-6 group">
                 <div className="w-12 h-12 md:w-14 md:h-14 bg-[#19215f]/80 backdrop-blur-sm rounded-xl md:rounded-2xl flex items-center justify-center text-white shadow-lg shadow-[#19215f]/20 border border-[#19215f]/30 group-hover:bg-[#19215f] group-hover:scale-105 transition-all flex-shrink-0">
                   <Phone size={20} className="md:hidden" />
@@ -1313,7 +1305,7 @@ const Contact = () => {
                   </p>
                 </div>
               </a>
-              
+
               <div className="flex items-center gap-4 md:gap-6">
                 <div className="w-12 h-12 md:w-14 md:h-14 bg-[#19215f]/80 backdrop-blur-sm rounded-xl md:rounded-2xl flex items-center justify-center text-white shadow-lg shadow-[#19215f]/20 border border-[#19215f]/30 flex-shrink-0">
                   <MapPin size={20} className="md:hidden" />
@@ -1325,19 +1317,19 @@ const Contact = () => {
                 </div>
               </div>
             </div>
-            
+
             {/* Vienna Building Image */}
             <div className="mt-8 md:mt-12 flex-grow hidden lg:block">
               <div className="rounded-2xl md:rounded-[32px] overflow-hidden shadow-xl h-full min-h-[280px]">
-                <img 
-                  src="/images/vienna-contact.webp" 
-                  alt="Wien Architektur" 
+                <img
+                  src="/images/vienna-contact.webp"
+                  alt="Wien Architektur"
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white p-5 sm:p-6 md:p-8 lg:p-12 rounded-2xl md:rounded-[32px] shadow-xl md:shadow-2xl border border-[#F5F5F5]">
             <form className="space-y-4 md:space-y-6">
               <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
@@ -1350,18 +1342,18 @@ const Contact = () => {
                   <input type="email" className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-lg md:rounded-xl border border-gray-200 focus:border-[#19215f] focus:ring-2 focus:ring-[#19215f]/20 outline-none transition-all text-[#1A2433] text-sm md:text-base" placeholder="" />
                 </div>
               </div>
-              
+
               <div className="space-y-1.5 md:space-y-2">
                 <label className="text-xs md:text-sm font-bold text-[#1A2433]">{t.contact.form.phoneLabel}</label>
                 <input type="tel" className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-lg md:rounded-xl border border-gray-200 focus:border-[#19215f] focus:ring-2 focus:ring-[#19215f]/20 outline-none transition-all text-[#1A2433] text-sm md:text-base" placeholder="" />
               </div>
-              
+
               <div className="space-y-1.5 md:space-y-2">
                 <label className="text-xs md:text-sm font-bold text-[#1A2433]">{t.contact.form.message}</label>
                 <textarea rows="3" className="w-full px-3 md:px-4 py-2.5 md:py-3 rounded-lg md:rounded-xl border border-gray-200 focus:border-[#19215f] focus:ring-2 focus:ring-[#19215f]/20 outline-none transition-all text-[#1A2433] text-sm md:text-base md:rows-4" placeholder=""></textarea>
               </div>
-              
-              <button 
+
+              <button
                 className="group relative w-full py-3.5 md:py-5 rounded-full text-sm md:text-lg font-semibold transition-all duration-500 overflow-hidden
                   bg-gradient-to-r from-[#19215f] via-[#2C3E50] to-[#19215f] bg-[length:200%_100%] bg-left
                   backdrop-blur-xl border border-white/10
@@ -1372,11 +1364,11 @@ const Contact = () => {
                 <span className="relative z-10 tracking-wide">{t.contact.form.submit}</span>
                 <ArrowRight size={18} className="relative z-10 group-hover:translate-x-1 transition-transform" />
                 <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-white/10 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        </button>
-              
+              </button>
+
               <p className="text-[10px] md:text-xs text-[#333333]/50 text-center">
                 {t.contact.form.privacy} <a href="#" className="underline">{t.contact.form.privacyLink}</a> {t.contact.form.privacyEnd}
-        </p>
+              </p>
             </form>
           </div>
         </div>
@@ -1387,16 +1379,16 @@ const Contact = () => {
 
 const Footer = () => {
   const { language, setLanguage, t } = useLanguage();
-  
+
   return (
     <footer className="bg-[#1A2433] text-white pt-12 md:pt-20 pb-8 md:pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16">
           <div className="sm:col-span-2">
             <div className="flex items-center gap-3 mb-4 md:mb-6">
-              <img 
-                src="/images/eh-logo.webp" 
-                alt="EH Tax Consulting" 
+              <img
+                src="/images/eh-logo.webp"
+                alt="EH Tax Consulting"
                 className="h-10 md:h-12 w-auto"
               />
               <div>
@@ -1408,14 +1400,14 @@ const Footer = () => {
               {t.footer.description}
             </p>
             <div className="flex space-x-4">
-              <button 
+              <button
                 onClick={() => setLanguage('de')}
                 className={`text-sm font-semibold transition-colors ${language === 'de' ? 'text-white underline' : 'text-gray-500 hover:text-white'}`}
               >
                 🇩🇪 DE
               </button>
               <span className="text-gray-500">/</span>
-              <button 
+              <button
                 onClick={() => setLanguage('ru')}
                 className={`text-sm font-semibold transition-colors ${language === 'ru' ? 'text-white underline' : 'text-gray-500 hover:text-white'}`}
               >
@@ -1423,7 +1415,7 @@ const Footer = () => {
               </button>
             </div>
           </div>
-          
+
           <div>
             <h4 className="text-base md:text-lg font-bold mb-4 md:mb-6">{t.footer.contactTitle}</h4>
             <ul className="space-y-3 md:space-y-4 text-gray-400 text-sm md:text-base">
@@ -1441,7 +1433,7 @@ const Footer = () => {
               </li>
             </ul>
           </div>
-          
+
           <div>
             <h4 className="text-base md:text-lg font-bold mb-4 md:mb-6">{t.footer.legalTitle}</h4>
             <ul className="space-y-3 md:space-y-4 text-gray-400 text-sm md:text-base">
@@ -1451,7 +1443,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        
+
         <div className="pt-6 md:pt-8 border-t border-white/10 text-center text-xs md:text-sm text-gray-500">
           © {new Date().getFullYear()} EH Tax Consulting. {t.footer.copyright}
         </div>
